@@ -65,3 +65,32 @@ body {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
   border: 3px solid #10b981;
 }
+
+/* PasswordStorage import/export menus: match the site's Tailwind buttons */
+.mint-menu-control.password-storage-import,
+.mint-menu-control.password-storage-export {
+  --mint-control-radius: 8px;
+  --mint-control-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
+}
+
+.mint-menu-control.password-storage-import .mint-menu-control__trigger {
+  --mint-control-bg: #2563eb;
+  --mint-control-hover: #1d4ed8;
+  --mint-control-border: transparent;
+  --mint-control-border-strong: rgba(255, 255, 255, 0.4);
+  --mint-control-text: #ffffff;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.mint-menu-control.password-storage-export .mint-menu-control__trigger {
+  --mint-control-bg: #374151;
+  --mint-control-hover: #1f2937;
+  --mint-control-border: transparent;
+  --mint-control-border-strong: rgba(255, 255, 255, 0.4);
+  --mint-control-text: #ffffff;
+  padding: 8px 16px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}

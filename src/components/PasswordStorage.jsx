@@ -1,6 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { MintMenu } from '../mint-ui';
 
 const PasswordStorage = ({ currentPassword }) => {
+    const csvInputRef = useRef(null);
+    const jsonInputRef = useRef(null);
     const [storedPasswords, setStoredPasswords] = useState([]);
     const [isAddingNew, setIsAddingNew] = useState(false);
     const [editingId, setEditingId] = useState(null);
@@ -218,70 +221,78 @@ const PasswordStorage = ({ currentPassword }) => {
                             {isAddingNew ? '✕ Cancel' : '+ New Password'}
                         </button>
                         
-                        {/* Import Dropdown */}
-                        <div className="relative group">
-                            <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors text-sm font-medium shadow-sm">
-                                ↑ Import
-                            </button>
-                            <div className="absolute right-0 mt-2 w-56 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                <div className="py-1">
-                                    <label className="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer text-sm text-gray-700 dark:text-gray-300">
+                        {/* Import menu */}
+                        <MintMenu
+                            label="↑ Import"
+                            ariaLabel="Import passwords"
+                            align="right"
+                            className="password-storage-import"
+                            items={[
+                                {
+                                    label: 'Import CSV File',
+                                    icon: (
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                                         </svg>
-                                        Import CSV File
-                                        <input
-                                            type="file"
-                                            accept=".csv"
-                                            onChange={handleImportCSV}
-                                            className="hidden"
-                                        />
-                                    </label>
-                                    <label className="flex items-center gap-2 px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer text-sm text-gray-700 dark:text-gray-300">
+                                    ),
+                                    onClick: () => csvInputRef.current?.click(),
+                                },
+                                {
+                                    label: 'Import JSON File',
+                                    icon: (
                                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                                         </svg>
-                                        Import JSON File
-                                        <input
-                                            type="file"
-                                            accept=".json"
-                                            onChange={handleImportJSON}
-                                            className="hidden"
-                                        />
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
+                                    ),
+                                    onClick: () => jsonInputRef.current?.click(),
+                                },
+                            ]}
+                        />
+                        <input
+                            ref={csvInputRef}
+                            type="file"
+                            accept=".csv"
+                            onChange={handleImportCSV}
+                            className="hidden"
+                            aria-label="Import CSV file"
+                        />
+                        <input
+                            ref={jsonInputRef}
+                            type="file"
+                            accept=".json"
+                            onChange={handleImportJSON}
+                            className="hidden"
+                            aria-label="Import JSON file"
+                        />
 
-                        {/* Export Dropdown */}
+                        {/* Export menu */}
                         {storedPasswords.length > 0 && (
-                            <div className="relative group">
-                                <button className="px-4 py-2 bg-gray-700 hover:bg-gray-800 text-white rounded-lg transition-colors text-sm font-medium shadow-sm">
-                                    ↓ Export
-                                </button>
-                                <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all z-10">
-                                    <div className="py-1">
-                                        <button
-                                            onClick={exportToCSV}
-                                            className="flex items-center gap-2 w-full px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 text-left text-sm text-gray-700 dark:text-gray-300"
-                                        >
+                            <MintMenu
+                                label="↓ Export"
+                                ariaLabel="Export passwords"
+                                align="right"
+                                className="password-storage-export"
+                                items={[
+                                    {
+                                        label: 'Export as CSV',
+                                        icon: (
                                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                             </svg>
-                                            Export as CSV
-                                        </button>
-                                        <button
-                                            onClick={handleExport}
-                                            className="flex items-center gap-2 w-full px-4 py-2 hover:bg-gray-50 dark:hover:bg-gray-700 text-left text-sm text-gray-700 dark:text-gray-300"
-                                        >
+                                        ),
+                                        onClick: exportToCSV,
+                                    },
+                                    {
+                                        label: 'Export as JSON',
+                                        icon: (
                                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                             </svg>
-                                            Export as JSON
-                                        </button>
-                                    </div>
-                                </div>
-                            </div>
+                                        ),
+                                        onClick: handleExport,
+                                    },
+                                ]}
+                            />
                         )}
                     </div>
                 </div>

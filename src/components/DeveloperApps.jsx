@@ -1,59 +1,45 @@
-import { ExternalLink, ClipboardList, Type, KeyRound, Newspaper, Code, Users } from 'lucide-react';
-import { FaChrome } from 'react-icons/fa';
+import {
+  ExternalLink,
+  ClipboardList,
+  Type,
+  KeyRound,
+  Newspaper,
+  Code,
+  Users,
+  Image as ImageIcon,
+  Briefcase,
+  Wallet,
+  Building2,
+} from 'lucide-react';
+import { getAllApps } from '../mint-ui/all-apps';
 import './ToolPage.css';
 
-const APPS = [
-  {
-    title: 'Code Formatter',
-    description: 'Format your code snippets with a simple interface supporting multiple languages and themes.',
-    url: 'https://devmint-tools.vercel.app/',
-    tag: 'Developer',
-    icon: <Code size={22} className="text-blue-400" />
-  },
-  {
-    title: 'Instagram Analyzer',
-    description: 'Analyze your Instagram connections, unfollowers, requests, and profile interactions.',
-    url: 'https://instautility.netlify.app/',
-    tag: 'Social',
-    icon: <Users size={22} className="text-pink-400" />
-  },
-  {
-    title: 'Word Utils',
-    description: 'A handy suite of text and word utilities for quick formatting, cleanup, and content edits.',
-    url: 'https://textmint.netlify.app/',
-    tag: 'Text Helper',
-    icon: <Type size={22} className="text-purple-400" />
-  },
-  {
-    title: 'Task Manager',
-    description: 'Plan your day with a clean task board for creating, tracking, and completing daily to-dos.',
-    url: 'https://taskmint-tools.vercel.app/',
-    tag: 'Productivity',
-    icon: <ClipboardList size={22} className="text-indigo-400" />
-  },
-  {
-    title: 'NewsPulse',
-    description: 'Read latest headlines by category with a responsive news reader featuring bookmarks and dark mode.',
-    url: 'https://getyournewspulse.netlify.app/',
-    tag: 'Information',
-    icon: <Newspaper size={22} className="text-amber-400" />
-  },
-  {
-    title: 'Chrome Extension',
-    description: 'Access all your favorite developer, social, and security utilities instantly from your browser toolbar.',
-    url: 'https://github.com/rahilshah3105',
-    tag: 'Extension',
-    icon: <FaChrome size={22} className="text-orange-400" />
-  },
-];
+const ICONS = {
+  code: <Code size={22} className="text-blue-400" />,
+  password: <KeyRound size={22} className="text-emerald-400" />,
+  tasks: <ClipboardList size={22} className="text-indigo-400" />,
+  text: <Type size={22} className="text-purple-400" />,
+  instagram: <Users size={22} className="text-pink-400" />,
+  news: <Newspaper size={22} className="text-amber-400" />,
+  image: <ImageIcon size={22} className="text-cyan-400" />,
+  portfolio: <Briefcase size={22} className="text-blue-400" />,
+  chintamani: <Users size={22} className="text-teal-400" />,
+  salary: <Wallet size={22} className="text-sky-400" />,
+  shree: <Building2 size={22} className="text-yellow-500" />,
+};
+
+const APPS = getAllApps().map((app) => ({
+  ...app,
+  icon: ICONS[app.iconKey] || <ExternalLink size={22} className="text-blue-400" />,
+}));
 
 export default function DeveloperApps() {
   return (
     <div className="tool-page">
       <header className="tool-header">
         <div>
-          <h2 style={{ color: "#E4AE90" }}>Recommended Developer Apps</h2>
-          <p style={{ color: "#E4AE90" }}>A curated list of external tools and platforms that pair nicely with DevMint.</p>
+          <h2 style={{ color: "#E4AE90" }}>All Projects</h2>
+          <p style={{ color: "#E4AE90" }}>Every active project in the workspace. Local links open the running dev servers; deployed links open the live sites.</p>
         </div>
       </header>
 
