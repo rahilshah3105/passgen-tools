@@ -9,7 +9,7 @@ import {
   MintFooter,
   AdSlot,
   SponsorCard,
-  DonateCard,
+  // DonateCard, // Donate section temporarily disabled
   ToolGuide,
   CookieConsent,
   MINT_CONFIG,
@@ -371,13 +371,13 @@ const Password = () => {
         </section>
 
         <section className="mint-container" style={{ paddingBottom: 30 }}>
-          <div className="mint-grid mint-grid-2">
+          <div className="mint-grid">
             <SponsorCard
               title="Reach password-conscious users"
               description="PassGen is used by people actively improving their account security. A relevant security or productivity sponsor fits naturally here."
               cta="Ask about placement"
             />
-            <DonateCard />
+            {/* <DonateCard /> — donate section temporarily disabled */}
           </div>
         </section>
 
