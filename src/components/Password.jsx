@@ -162,6 +162,7 @@ const Password = () => {
       />
 
       <main className="mint-main" id="main">
+        {/* Top AdSlot temporarily disabled
         <section className="mint-container" style={{ paddingTop: 22 }}>
           <AdSlot
             client={import.meta.env.VITE_ADSENSE_CLIENT_ID}
@@ -170,8 +171,9 @@ const Password = () => {
             label="Advertisement"
           />
         </section>
+        */}
 
-        <section className="mint-container" style={{ paddingBottom: 24 }}>
+        <section className="mint-container" style={{ paddingTop: 22, paddingBottom: 24 }}>
           <div className="mint-between" style={{ marginBottom: 22 }}>
             <div>
               <span className="mint-eyebrow">Security, without the sign-up</span>
@@ -370,6 +372,7 @@ const Password = () => {
           )}
         </section>
 
+        {/* SponsorCard & DonateCard temporarily disabled
         <section className="mint-container" style={{ paddingBottom: 30 }}>
           <div className="mint-grid">
             <SponsorCard
@@ -377,9 +380,10 @@ const Password = () => {
               description="PassGen is used by people actively improving their account security. A relevant security or productivity sponsor fits naturally here."
               cta="Ask about placement"
             />
-            {/* <DonateCard /> — donate section temporarily disabled */}
+            <DonateCard />
           </div>
         </section>
+        */}
 
         <ToolGuide
           eyebrow="Password guide"
@@ -394,6 +398,7 @@ const Password = () => {
           ]}
         />
 
+        {/* Bottom AdSlot temporarily disabled
         <section className="mint-container" style={{ paddingBottom: 28 }}>
           <AdSlot
             client={import.meta.env.VITE_ADSENSE_CLIENT_ID}
@@ -402,6 +407,7 @@ const Password = () => {
             label="Advertisement"
           />
         </section>
+        */}
       </main>
 
       <MintFooter brand="PassGen" description="A free, local-first password generator and browser vault. Part of the Mint suite of privacy-friendly tools." />
