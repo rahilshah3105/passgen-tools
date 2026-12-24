@@ -36,16 +36,6 @@ export const ALL_APPS = [
     iconKey: "instagram",
   },
   {
-    name: "Mintkit/ToolTrove",
-    url: "https://mintkit.onrender.com/apps",
-    localUrl: "http://localhost:5177/",
-    description: "A unified Mintkit hub for developer tools, media tools, finance utilities and project discovery.",
-    tag: "All-in-one hub",
-    theme: "developer-tools",
-    color: "#7c3aed",
-    iconKey: "code",
-  },
-  {
     name: "NewsPulse",
     url: "https://getyournewspulse.netlify.app/",
     localUrl: "http://localhost:5178/",
@@ -54,6 +44,16 @@ export const ALL_APPS = [
     theme: "information",
     color: "#f59e0b",
     iconKey: "news",
+  },
+  {
+    name: "PassGen",
+    url: "https://passgen-tools.vercel.app/",
+    localUrl: "http://localhost:5179/",
+    description: "Generate strong passwords locally, check strength and keep an encrypted-in-browser vault.",
+    tag: "Security",
+    theme: "security",
+    color: "#10b981",
+    iconKey: "password",
   },
   {
     name: "Portfolio",
